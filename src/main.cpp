@@ -4,6 +4,31 @@
 
 #include "image.hpp"
 #include "render.hpp"
+#include "scene.hpp"
+
+
+void make_scene(Scene::Scene& scene) {
+    // Ground.
+    scene.objs.push_back({Scene::GROUND_PLANE, nullptr, nullptr});
+    // Sphere.
+    Scene::Sphere* sphere1 = new Scene::Sphere;
+    *sphere1 = {{0, 0, 1}, 1};
+    scene.objs.push_back({Scene::SPHERE, sphere1, nullptr});
+}
+
+
+int main() {
+    Image image(WIDTH, HEIGHT);
+
+    Scene::Scene scene;
+    make_scene(scene);
+
+    render_image(scene, image);
+    write_ppm(image, "render.ppm");
+
+    //test_checker();
+    return 0;
+}
 
 
 // Test writing checkerboard image.
@@ -19,14 +44,4 @@ void test_checker() {
     }
 
     write_ppm(image, "checker.ppm");
-}
-
-
-int main() {
-    Image image(WIDTH, HEIGHT);
-    render_image(image);
-    write_ppm(image, "render.ppm");
-
-    //test_checker();
-    return 0;
 }

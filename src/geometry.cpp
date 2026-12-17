@@ -31,14 +31,24 @@ Intersect sect_plane(Vec3 origin, Vec3 ray) {
 Intersect sect_sphere(Vec3 origin, Vec3 ray, Vec3 sphere_center, Float sphere_radius) {
     // Using Wikipedia formula.
     Vec3 disp = origin - sphere_center;
-    Float nabla = ray.dot(disp);
-    nabla = nabla * nabla - disp.norm2() + sphere_radius * sphere_radius;
+    Float ray_dot_disp = ray.dot(disp);
+    Float nabla = ray_dot_disp * ray_dot_disp - disp.norm2() + sphere_radius * sphere_radius;
 
     Intersect ret;
     ret.sect = false;
     if (nabla > 0) {
-        ret.t = -1 * ray.dot(disp) - std::sqrt(nabla);
-        if (ret.t > 0) {
+        nabla = std::sqrt(nabla);
+        Float t1 = nabla - ray_dot_disp,
+              t2 = -nabla - ray_dot_disp;
+
+        // Minimum nonnegative t.
+        ret.t = 1e9;
+        if (t1 > 0 && t1 < ret.t)
+            ret.t = t1;
+        if (t2 > 0 && t2 < ret.t)
+            ret.t = t2;
+
+        if (ret.t < 0.9e9) {
             ret.sect = true;
             ret.loc = origin + ray * ret.t;
             ret.nrm = (ret.loc - sphere_center).normalize();

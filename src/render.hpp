@@ -4,6 +4,7 @@
 
 #include "geometry.hpp"
 #include "image.hpp"
+#include "scene.hpp"
 
 
-void render_image(Image& image);
+void render_image(Scene::Scene& scene, Image& image);
