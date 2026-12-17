@@ -2,10 +2,41 @@
 
 #pragma once
 
+#include <cmath>
+
+
 using Float = float;
 
 struct Vec3 {
     Float x, y, z;
+
+    inline Float dot(const Vec3& other) {
+        return x * other.x + y * other.y + z * other.z;
+    }
+
+    inline Float norm2() {
+        return dot(*this);
+    }
+
+    inline Vec3 operator+(const Vec3& other) {
+        return {x + other.x, y + other.y, z + other.z};
+    }
+
+    inline Vec3 operator-(const Vec3& other) {
+        return {x - other.x, y - other.y, z - other.z};
+    }
+
+    inline Vec3 operator*(const Float fac) {
+        return {x * fac, y * fac, z * fac};
+    }
+
+    inline Vec3 operator/(const Float fac) {
+        return {x / fac, y / fac, z / fac};
+    }
+
+    inline Vec3 normalize() {
+        return *this / std::sqrt(norm2());
+    }
 };
 
 constexpr int WIDTH = 1920, HEIGHT = 1080;
