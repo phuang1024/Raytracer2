@@ -1,15 +1,12 @@
-/**
- * Main module.
- */
+// Main module.
 
 #include <cstdint>
 
 #include "image.hpp"
+#include "render.hpp"
 
 
-/**
- * Test writing checkerboard image.
- */
+// Test writing checkerboard image.
 void test_checker() {
     Image image(1920, 1080);
     for (int y = 0; y < image.height; y++) {
@@ -26,6 +23,10 @@ void test_checker() {
 
 
 int main() {
-    test_checker();
+    Image image(WIDTH, HEIGHT);
+    render_image(image);
+    write_ppm(image, "render.ppm");
+
+    //test_checker();
     return 0;
 }

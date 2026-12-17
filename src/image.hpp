@@ -1,14 +1,11 @@
-/**
- * Image struct.
- * (H, W, 3) shape, RGB one byte per channel.
- */
-
 #pragma once
 
 #include <cstdint>
 #include <string>
 
 
+// Image struct.
+// (H, W, 3) shape, RGB one byte per channel.
 struct Image {
     uint8_t* data;
     int width, height;
@@ -32,7 +29,5 @@ struct Image {
 };
 
 
-/**
- * Save image to PPM file.
- */
+// Save image to PPM file.
 void write_ppm(Image& image, std::string path);
