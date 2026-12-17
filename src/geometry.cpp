@@ -14,32 +14,42 @@ void get_prim_ray(int px_x, int px_y, Vec3& origin, Vec3& ray) {
 
 
 // TODO assumes plane at Z=0.
-void sect_plane(Vec3 origin, Vec3 ray, bool &sect, Vec3 &loc, Vec3 &normal) {
-    Float t = -1 * origin.z / ray.z;
-    if (t < 0) {
-        sect = false;
+Intersect sect_plane(Vec3 origin, Vec3 ray) {
+    Intersect ret;
+    ret.t = -1 * origin.z / ray.z;
+    if (ret.t < 0) {
+        ret.sect = false;
     } else {
-        sect = true;
-        loc = origin + ray * t;
-        normal = {0, 0, 1};
+        ret.sect = true;
+        ret.loc = origin + ray * ret.t;
+        ret.nrm = {0, 0, 1};
     }
+    return ret;
 }
 
 
-void sect_sphere(Vec3 origin, Vec3 ray, Vec3 sphere_center, Float sphere_radius,
-        bool &sect, Vec3 &loc, Vec3 &normal) {
+Intersect sect_sphere(Vec3 origin, Vec3 ray, Vec3 sphere_center, Float sphere_radius) {
     // Using Wikipedia formula.
     Vec3 disp = origin - sphere_center;
     Float nabla = ray.dot(disp);
     nabla = nabla * nabla - disp.norm2() + sphere_radius * sphere_radius;
 
-    sect = false;
+    Intersect ret;
+    ret.sect = false;
     if (nabla > 0) {
-        Float t = -1 * ray.dot(disp) - std::sqrt(nabla);
-        if (t > 0) {
-            sect = true;
-            loc = origin + ray * t;
-            normal = (loc - sphere_center).normalize();
+        ret.t = -1 * ray.dot(disp) - std::sqrt(nabla);
+        if (ret.t > 0) {
+            ret.sect = true;
+            ret.loc = origin + ray * ret.t;
+            ret.nrm = (ret.loc - sphere_center).normalize();
         }
     }
+    return ret;
+}
+
+
+Vec3 reflect_ray(Vec3 normal, Vec3 ray) {
+    Vec3 proj = normal * normal.dot(ray);
+    Vec3 diff = proj - ray;
+    return ray + diff * 2;
 }
