@@ -2,6 +2,7 @@
 #include <cstdint>
 
 #include "render.hpp"
+#include "geometry.hpp"
 
 
 // Get plane checkerboard color at location.
@@ -43,16 +44,21 @@ void render_px(Image& image, int px_x, int px_y) {
     Vec3 origin, ray;
     get_prim_ray(px_x, px_y, origin, ray);
 
-    Intersect sect;
-    int object;
-    sect_scene(origin, ray, sect, object);
-
     uint8_t r = 0, g = 0, b = 0;
-    if (object != -1) {
-        if (object == 0)
+    while (true) {
+        Intersect sect;
+        int object;
+        sect_scene(origin, ray, sect, object);
+    
+        if (object == -1) {
+            break;
+        } else if (object == 0) {
             shade_plane(sect.loc, r, g, b);
-        else if (object == 1)
-            g = 255;
+            break;
+        } else if (object == 1) {
+            ray = reflect_ray(sect.nrm, ray * -1);
+            origin = sect.loc + ray * 0.001;
+        }
     }
 
     image.set_px(px_x, px_y, r, g, b);
